@@ -1,0 +1,586 @@
+/* 1) Contexte + typographie fluide améliorée */
+.pipeline{
+  --bg:#0b1220;
+  --panel:#0f172a;
+  --card:#111827;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --primary:#2563eb;
+  --primary-contrast:#fff;
+  --ok:#16a34a;
+  --warn:#f59e0b;
+  --success:#16a34a;
+  --info:#2563eb;
+  --border:#1f2937;
+
+  /* Breakpoints fluides pour tous les écrans */
+  --bp-xs: 320px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* Spacings fluides */
+  --space-xs: clamp(4px, 0.5vw, 8px);
+  --space-sm: clamp(8px, 1vw, 12px);
+  --space-md: clamp(12px, 1.5vw, 16px);
+  --space-lg: clamp(16px, 2vw, 24px);
+  --space-xl: clamp(24px, 3vw, 32px);
+  --space-2xl: clamp(32px, 4vw, 48px);
+
+  background: linear-gradient(180deg, #0b1220, #0b1220 200px, #0a0f1a);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Typographie ultra-fluide */
+  font-size: clamp(12px, 1vw + 0.5rem, 18px);
+  line-height: clamp(1.4, 0.1vw + 1.4, 1.6);
+
+  /* Optimisations globales */
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  /* Gestion des débordements */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Liens améliorés */
+.pipeline a{ 
+  color: var(--primary); 
+  text-decoration: none; 
+  transition: color 0.2s ease;
+}
+.pipeline a:hover{ color: #3b82f6; }
+.pipeline a:focus-visible{ 
+  outline: 2px solid var(--primary); 
+  outline-offset: 2px; 
+  border-radius: 6px; 
+}
+
+/* ====== Layout full height optimisé ====== */
+.pipeline .page{
+  padding: var(--space-md) var(--space-sm);
+  min-height: 100vh;
+  min-height: 100dvh; /* Nouvelle unité pour mobile */
+  display: flex;
+  flex-direction: column;
+  
+  /* Prévention des rebonds sur mobile */
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 2) Conteneur ultra-fluide */
+.pipeline .container{
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-inline: var(--space-sm);
+  padding-bottom: var(--space-2xl);
+  
+  /* Gestion des très petits écrans */
+  min-width: 0;
+}
+
+/* Titres responsive */
+.pipeline .h1{ 
+  font-size: clamp(18px, 2vw + 0.5rem, 36px); 
+  margin: 0 0 var(--space-xs); 
+  text-wrap: balance;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pipeline .muted{ 
+  color: var(--muted); 
+  margin: 0; 
+  font-size: clamp(12px, 0.8vw + 0.3rem, 16px);
+}
+
+/* 3) Entête ultra-flexible */
+.pipeline .step-header{
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: space-between;
+  gap: var(--space-md); 
+  margin-bottom: var(--space-md); 
+  flex-wrap: wrap;
+}
+
+/* Responsive pour très petits écrans */
+@media (max-width: 480px){
+  .pipeline .step-header{
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.pipeline .chips{ 
+  display: flex; 
+  gap: var(--space-xs); 
+  flex-wrap: wrap; 
+}
+.pipeline .chip{
+  padding: clamp(4px, 0.5vw, 6px) clamp(8px, 1vw, 12px); 
+  border-radius: 999px; 
+  background: #0b1529;
+  border: 1px solid var(--border); 
+  font-size: clamp(10px, 0.7vw + 0.2rem, 14px); 
+  color: var(--text);
+  white-space: nowrap;
+}
+.pipeline .chip.success{ 
+  background: rgba(22,163,74,.15); 
+  border-color: rgba(22,163,74,.5); 
+}
+.pipeline .chip.info{ 
+  background: rgba(37,99,235,.15); 
+  border-color: rgba(37,99,235,.5); 
+}
+
+/* 4) Grille super-responsive avec container queries */
+.pipeline .grid-4{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+/* Breakpoints précis pour la grille */
+@media (min-width: 320px) and (max-width: 479px){
+  .pipeline .grid-4{ 
+    grid-template-columns: 1fr; 
+    gap: var(--space-xs);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px){
+  .pipeline .grid-4{ 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px){
+  .pipeline .grid-4{ 
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  }
+}
+
+@media (min-width: 1024px){
+  .pipeline .grid-4{ 
+    grid-template-columns: repeat(4, minmax(0, 1fr)); 
+  }
+}
+
+/* Grille alternative flexible */
+.pipeline .grid-auto{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+/* Cards ultra-responsive */
+.pipeline .card{
+  background: var(--card); 
+  border: 1px solid var(--border);
+  border-radius: clamp(8px, 1vw, 16px); 
+  padding: var(--space-md);
+  min-width: 0; /* Empêche les débordements */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover){
+  .pipeline .card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+}
+
+.pipeline .meta .meta-label{ 
+  font-size: clamp(10px, 0.6vw + 0.2rem, 14px); 
+  color: var(--muted); 
+}
+.pipeline .meta .meta-value{
+  font-size: clamp(12px, 0.8vw + 0.2rem, 16px); 
+  margin-top: var(--space-xs); 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  white-space: nowrap;
+}
+
+/* 5) Layout sidebar ultra-adaptatif */
+.pipeline .layout.with-sidebar{
+  display: grid; 
+  gap: var(--space-md); 
+  align-items: start;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+}
+
+/* Breakpoints précis pour sidebar */
+@media (max-width: 1023px){
+  .pipeline .layout.with-sidebar{ 
+    grid-template-columns: minmax(200px, 250px) 1fr;
+  }
+}
+
+@media (max-width: 767px){
+  .pipeline .layout.with-sidebar{
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .pipeline .sidebar{ order: 2; }
+  .pipeline .main{ order: 1; }
+}
+
+/* Mode tablette paysage */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape){
+  .pipeline .layout.with-sidebar{
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* 6) Sidebar intelligente */
+.pipeline .sidebar{
+  position: sticky; 
+  top: var(--space-md); 
+  height: max-content;
+  max-height: calc(100vh - 2 * var(--space-md));
+  overflow-y: auto;
+}
+
+@media (max-width: 767px){
+  .pipeline .sidebar{ 
+    position: static; 
+    max-height: none;
+  }
+}
+
+/* Service list responsive */
+.pipeline .service-list{ 
+  display: flex; 
+  flex-direction: column; 
+  gap: var(--space-xs); 
+}
+.pipeline .service-item{
+  width: 100%; 
+  text-align: left; 
+  background: var(--panel);
+  border: 1px solid var(--border); 
+  border-radius: clamp(8px, 1vw, 12px); 
+  padding: var(--space-sm);
+  color: var(--text); 
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px; /* Touch target */
+}
+
+@media (hover: hover){
+  .pipeline .service-item:hover{ 
+    background: rgba(37,99,235,.1);
+    border-color: var(--primary);
+  }
+}
+
+.pipeline .service-item:focus-visible{ 
+  outline: 2px solid var(--primary); 
+  outline-offset: 2px;
+}
+.pipeline .service-item.active{ 
+  background: rgba(37,99,235,.15);
+  border-color: var(--primary);
+}
+
+.pipeline .svc-title{ 
+  font-weight: 600; 
+  font-size: clamp(12px, 0.8vw + 0.2rem, 16px);
+}
+.pipeline .svc-sub{ 
+  display: flex; 
+  gap: var(--space-xs); 
+  margin: var(--space-xs) 0; 
+  flex-wrap: wrap; 
+}
+.pipeline .badge{
+  font-size: clamp(10px, 0.6vw + 0.2rem, 12px); 
+  padding: 2px var(--space-xs); 
+  border-radius: 999px; 
+  background: #0b1529; 
+  border: 1px solid var(--border);
+}
+.pipeline .badge.ok{ 
+  background: rgba(22,163,74,.15); 
+  border-color: rgba(22,163,74,.5); 
+}
+.pipeline .badge.warn{ 
+  background: rgba(245,158,11,.15); 
+  border-color: rgba(245,158,11,.5); 
+}
+.pipeline .svc-path{
+  font-size: clamp(10px, 0.6vw + 0.2rem, 12px); 
+  color: var(--muted); 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  white-space: nowrap;
+}
+
+/* 7) Contenu principal */
+.pipeline .main{ 
+  display: flex; 
+  flex-direction: column; 
+  gap: var(--space-sm); 
+  min-width: 0;
+}
+
+/* 8) Code viewer ultra-adaptatif */
+.pipeline .code-viewer{ 
+  position: relative; 
+  border-radius: clamp(8px, 1vw, 12px);
+  overflow: hidden;
+}
+.pipeline .code-viewer pre{
+  margin: 0; 
+  padding: var(--space-md); 
+  background: #0a0f1a; 
+  color: #cbd5e1;
+  border: 1px solid var(--border);
+  overflow: auto;
+  
+  /* Hauteurs adaptatives selon l'orientation et la taille */
+  max-height: min(50vh, 600px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Code viewer pour différents écrans */
+@media (min-width: 768px){
+  .pipeline .code-viewer pre{
+    max-height: min(60vh, 700px);
+  }
+}
+
+@media (max-width: 479px){
+  .pipeline .code-viewer pre{
+    padding: var(--space-sm);
+    max-height: 40vh;
+    font-size: 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px){
+  .pipeline .code-viewer pre{ 
+    max-height: 70vh; 
+  }
+}
+
+/* Actions du code viewer */
+.pipeline .code-actions{ 
+  display: flex; 
+  justify-content: flex-end; 
+  margin-top: var(--space-xs); 
+  gap: var(--space-xs); 
+  flex-wrap: wrap; 
+}
+
+@media (max-width: 479px){
+  .pipeline .code-actions{
+    justify-content: stretch;
+  }
+}
+
+/* 9) Boutons ultra-responsive */
+.pipeline .btn{
+  appearance: none; 
+  border: none; 
+  border-radius: clamp(6px, 1vw, 10px); 
+  padding: var(--space-sm) var(--space-md);
+  background: var(--primary); 
+  color: var(--primary-contrast); 
+  cursor: pointer; 
+  font-weight: 600;
+  font-size: clamp(12px, 0.8vw + 0.2rem, 16px);
+  min-height: 44px; /* Touch target WCAG */
+  transition: all 0.2s ease;
+  
+  /* Empêche le zoom sur iOS */
+  -webkit-text-size-adjust: 100%;
+}
+
+.pipeline .btn:disabled{ 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+}
+
+@media (hover: hover){
+  .pipeline .btn:hover:not(:disabled){ 
+    transform: translateY(-1px);
+    filter: brightness(1.1); 
+  }
+}
+
+.pipeline .btn:focus-visible{ 
+  outline: 2px solid #93c5fd; 
+  outline-offset: 2px; 
+}
+
+.pipeline .btn.ghost{ 
+  background: transparent; 
+  color: var(--text); 
+  border: 1px solid var(--border); 
+}
+
+.pipeline .btn.primary{ 
+  background: var(--primary); 
+  color: #fff; 
+}
+
+/* Boutons full-width sur mobile */
+@media (max-width: 479px){
+  .pipeline .btn{ 
+    width: 100%; 
+    justify-content: center;
+  }
+}
+
+/* 10) Actions sticky améliorées */
+.pipeline .sticky-actions{
+  position: sticky; 
+  bottom: 0;
+  display: flex; 
+  justify-content: space-between; 
+  gap: var(--space-sm); 
+  padding: var(--space-sm) 0;
+  background: linear-gradient(180deg, rgba(11,18,32,0), rgba(11,18,32,.95) 40%, rgba(11,18,32,1) 100%);
+  margin-top: auto; 
+  z-index: 10;
+  
+  /* Safe area pour iPhone */
+  padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom, 0px));
+  backdrop-filter: blur(8px);
+}
+
+.pipeline .sticky-actions .left,
+.pipeline .sticky-actions .right{
+  display: flex; 
+  gap: var(--space-xs); 
+  align-items: center; 
+  flex-wrap: wrap;
+}
+
+/* Mode mobile pour actions */
+@media (max-width: 479px){
+  .pipeline .sticky-actions{ 
+    flex-direction: column; 
+    align-items: stretch; 
+    gap: var(--space-xs);
+  }
+  .pipeline .sticky-actions .left,
+  .pipeline .sticky-actions .right{ 
+    justify-content: stretch; 
+  }
+}
+
+/* 11) Animations et squelettes */
+.pipeline .skeleton{
+  height: clamp(120px, 20vw, 200px);
+  background: linear-gradient(90deg, #0d1220, #131a2b, #0d1220);
+  background-size: 200% 100%;
+  border-radius: clamp(8px, 1vw, 12px); 
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+@keyframes shimmer{ 
+  0%{ background-position: -200% 0; } 
+  100%{ background-position: 200% 0; } 
+}
+
+/* 12) Accessibilité et préférences utilisateur */
+@media (prefers-reduced-motion: reduce){
+  .pipeline .skeleton,
+  .pipeline .card,
+  .pipeline .btn,
+  .pipeline .service-item{ 
+    animation: none; 
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: light){
+  .pipeline{
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --card: #ffffff;
+    --muted: #64748b;
+    --text: #0f172a;
+    --border: #e2e8f0;
+  }
+}
+
+/* 13) Très grands écrans (4K+) */
+@media (min-width: 1536px){
+  .pipeline .container{ 
+    max-width: 1600px;
+    gap: var(--space-lg);
+  }
+  .pipeline .grid-4{ 
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* 14) Ultra-petits écrans (smartwatches, etc.) */
+@media (max-width: 319px){
+  .pipeline .container{
+    padding-inline: 4px;
+  }
+  .pipeline .page{
+    padding: 8px 4px;
+  }
+  .pipeline .card{
+    padding: 8px;
+  }
+}
+
+/* 15) Mode paysage mobile spécifique */
+@media (max-width: 767px) and (orientation: landscape){
+  .pipeline .page{
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .pipeline .container{
+    gap: var(--space-xs);
+  }
+}
+
+/* 16) High DPI / Retina */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi){
+  .pipeline .card{
+    border-width: 0.5px;
+  }
+}
+
+/* 17) Impression optimisée */
+@media print{
+  .pipeline{ 
+    background: #fff !important; 
+    color: #111 !important; 
+    font-size: 12pt;
+  }
+  .pipeline .card, 
+  .pipeline .panel{ 
+    background: #fff !important; 
+    border-color: #ddd !important; 
+    break-inside: avoid;
+  }
+  .pipeline .btn, 
+  .pipeline .sticky-actions{ 
+    display: none !important; 
+  }
+  .pipeline .page{
+    padding: 0;
+    min-height: auto;
+  }
+}
